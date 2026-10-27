@@ -13,6 +13,25 @@
 
     <main class="page-content">
 
+        <% if (loginSuccess) { %>
+            <p id="login-success-message" role="status"
+               style="text-align: center; margin-bottom: 24px;">
+                You have logged in successfully
+            </p>
+
+            <script>
+                document.addEventListener("DOMContentLoaded", () => {
+                    const message = document.getElementById("login-success-message");
+
+                    setTimeout(() => {
+                        if (message) {
+                            message.remove();
+                        }
+                    }, 3000);
+                });
+            </script>
+        <% } %>
+
         <!-- 1. WELCOME SECTION -->
         <section class="home-welcome">
             <div class="welcome-text">

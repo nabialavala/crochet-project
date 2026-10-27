@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Crochet Project</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+
+<body>
+    <header class="auth-header">
+        <a href="/" class="auth-brand">
+            <span class="logo-placeholder" aria-hidden="true"></span>
+            <span>Website Name</span>
+        </a>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-card auth-result">
+            <h1><%= title %></h1>
+
+            <p class="auth-message">
+                <%= message %>
+            </p>
+
+            <a href="<%= linkHref %>" class="auth-button auth-result-link">
+                <%= linkText %>
+            </a>
+        </section>
+    </main>
+
+    <%- include("partials/footer") %>
+</body>
+</html>

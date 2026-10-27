@@ -1,0 +1,173 @@
+/* 1. AUTHENTICATION HEADER */
+
+.auth-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Sour Gummy', sans-serif;
+    font-size: 28px;
+    font-style: normal;
+    text-decoration: none;
+    color: var(--warm-brown);
+}
+
+
+/* 2. MAIN LAYOUT */
+
+.auth-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    width: 100%;
+    padding: 40px 24px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    background-color: var(--white);
+    border-radius: 16px;
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.auth-description {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 24px;
+}
+
+
+/* 3. FORM */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-form label {
+    font-family: 'Bree Serif', serif;
+    font-size: 15px;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--dusty-rose);
+    border-radius: 10px;
+    background-color: var(--cream);
+    color: var(--warm-brown);
+    font-size: 15px;
+}
+
+.auth-form input:focus {
+    outline: 2px solid var(--lavender);
+    outline-offset: 2px;
+}
+
+
+/* 4. BUTTONS */
+
+.auth-button {
+    display: inline-block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--dusty-rose);
+    color: var(--warm-brown);
+    font-family: 'Bree Serif', serif;
+    font-size: 16px;
+    font-style: normal;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.auth-button:hover {
+    background-color: var(--blush-pink);
+}
+
+
+/* 5. LINKS AND MESSAGES */
+
+.auth-switch {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.auth-switch a {
+    color: var(--warm-brown);
+    font-weight: bold;
+}
+
+.auth-error {
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background-color: var(--blush-pink);
+    text-align: center;
+}
+
+.auth-result {
+    text-align: center;
+}
+
+.auth-message {
+    margin: 24px 0;
+    font-size: 20px;
+}
+
+.auth-result-link {
+    max-width: 240px;
+}
+
+
+/* 6. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .auth-header {
+        padding: 20px 16px;
+    }
+
+    .auth-brand {
+        font-size: 24px;
+    }
+
+    .auth-main {
+        padding: 24px 16px;
+    }
+
+    .auth-card {
+        padding: 24px;
+    }
+
+    .auth-card h1 {
+        font-size: 28px;
+    }
+}
+
+
+.password-hint {
+    display: block;
+    font-family: 'Handlee', sans-serif;
+    font-size: 14px;
+    color: var(--warm-brown);
+    margin-top: -6px;
+}

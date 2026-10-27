@@ -1,5 +1,12 @@
+
+require("dotenv").config();
+
 const express = require("express");
 const path = require("path");
+const bcrypt = require("bcrypt");
+const session = require("express-session");
+const db = require("./db");
+
 const app = express();
 
 const PORT = 3000;
@@ -8,12 +15,40 @@ const PORT = 3000;
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
+// Read registration and login form submissions
+app.use(express.urlencoded({ extended: false }));
+
 // Load CSS, JavaScript, and images
 app.use(express.static(path.join(__dirname, "public")));
 
+// Configure login sessions
+app.use(session({
+    name: "crochet.sid",
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: false
+    }
+}));
+
+// Make logged-in user available to existing EJS pages
+app.use((req, res, next) => {
+    res.locals.user = req.session.user || null;
+    next();
+});
+
 // Display homepage
 app.get("/", (req, res) => {
-    res.render("index");
+    const loginSuccess = req.session.loginSuccess === true;
+
+    if (loginSuccess) {
+        delete req.session.loginSuccess;
+    }
+
+    res.render("index", { loginSuccess });
 });
 
 /* Display Discover page */
@@ -24,7 +59,7 @@ app.get("/discover", (req, res) => {
     }));
 
     res.render("discover", { projects });
-}); 
+});
 
 /* Display About page */
 app.get("/about", (req, res) => {
@@ -34,8 +69,6 @@ app.get("/about", (req, res) => {
 // Temporary placeholder pages
 const placeholderPages = [
     { path: "/contact", title: "Contact" },
-    { path: "/login", title: "Login" },
-    { path: "/signup", title: "Sign Up" },
     { path: "/tracker", title: "My Tracker" },
     { path: "/saved", title: "Saved Projects" },
     { path: "/profile", title: "My Profile" }
@@ -44,6 +77,190 @@ const placeholderPages = [
 placeholderPages.forEach((page) => {
     app.get(page.path, (req, res) => {
         res.render("placeholder", { title: page.title });
+    });
+});
+
+// Display registration page
+app.get(["/register.html", "/register", "/signup"], (req, res) => {
+    res.render("register", {
+        error: null,
+        formData: {}
+    });
+});
+
+// Process registration form
+app.post("/register", async (req, res) => {
+    const username = String(req.body.username || "").trim();
+    const email = String(req.body.email || "").trim().toLowerCase();
+    const password = String(req.body.password || "");
+    const confirmPassword = String(req.body.confirmPassword || "");
+
+    const formData = { username, email };
+
+    if (!username || !email || !password || !confirmPassword) {
+        return res.status(400).render("register", {
+            error: "Please complete all fields.",
+            formData
+        });
+    }
+
+    if (
+        username.length > 50 ||
+        email.length > 255 ||
+        password.length < 8 ||
+        password.length > 72
+    ) {
+        return res.status(400).render("register", {
+            error: "Please enter a valid username, email, and password between 8 and 72 characters.",
+            formData
+        });
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).render("register", {
+            error: "Please enter a valid email address.",
+            formData
+        });
+    }
+
+    if (password !== confirmPassword) {
+        return res.status(400).render("register", {
+            error: "Passwords do not match.",
+            formData
+        });
+    }
+
+    try {
+        const [existingUsers] = await db.execute(
+            "SELECT user_id FROM users WHERE username = ? OR email = ? LIMIT 1",
+            [username, email]
+        );
+
+        if (existingUsers.length > 0) {
+            return res.status(409).render("register", {
+                error: "That username or email is already registered.",
+                formData
+            });
+        }
+
+        const passwordHash = await bcrypt.hash(password, 12);
+
+        await db.execute(
+            "INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)",
+            [username, email, passwordHash]
+        );
+
+        return res.status(201).render("auth-result", {
+            title: "Registration Successful",
+            message: "you have successfully registered",
+            linkText: "Go to Login",
+            linkHref: "/login.html"
+        });
+
+    } catch (err) {
+        if (err.code === "ER_DUP_ENTRY") {
+            return res.status(409).render("register", {
+                error: "That username or email is already registered.",
+                formData
+            });
+        }
+
+        console.error("Registration error:", err);
+
+        return res.status(500).render("register", {
+            error: "Registration could not be completed. Please try again.",
+            formData
+        });
+    }
+});
+
+// Display login page
+app.get(["/login.html", "/login"], (req, res) => {
+    res.render("login", {
+        error: null,
+        username: ""
+    });
+});
+
+// Process login form
+app.post("/login", async (req, res) => {
+    const username = String(req.body.username || "").trim();
+    const password = String(req.body.password || "");
+
+    if (!username || !password) {
+        return res.status(401).render("login", {
+            error: "the login credentials were in correct",
+            username
+        });
+    }
+
+    try {
+        const [users] = await db.execute(
+            "SELECT user_id, username, password_hash FROM users WHERE username = ? LIMIT 1",
+            [username]
+        );
+
+        if (users.length === 0) {
+            return res.status(401).render("login", {
+                error: "the login credentials were in correct",
+                username
+            });
+        }
+
+        const user = users[0];
+
+        const passwordMatches = await bcrypt.compare(
+            password,
+            user.password_hash
+        );
+
+        if (!passwordMatches) {
+            return res.status(401).render("login", {
+                error: "the login credentials were in correct",
+                username
+            });
+        }
+
+        req.session.regenerate((err) => {
+            if (err) {
+                console.error("Session error:", err);
+                return res.status(500).send("Unable to log in.");
+            }
+
+            req.session.user = {
+                userId: user.user_id,
+                username: user.username
+            };
+
+            // Show the required success message once on Home
+            req.session.loginSuccess = true;
+
+            req.session.save((err) => {
+                if (err) {
+                    console.error("Session save error:", err);
+                    return res.status(500).send("Unable to log in.");
+                }
+
+                return res.redirect("/");
+            });
+        });
+
+    } catch (err) {
+        console.error("Login error:", err);
+        return res.status(500).send("Unable to log in.");
+    }
+});
+
+// Log out
+app.post("/logout", (req, res) => {
+    req.session.destroy((err) => {
+        if (err) {
+            console.error("Logout error:", err);
+            return res.status(500).send("Unable to log out.");
+        }
+
+        res.clearCookie("crochet.sid");
+        res.redirect("/login.html");
     });
 });
 
@@ -114,7 +331,7 @@ const sampleProjects = {
         hook: "5.0 mm",
         instructions: [
             "Crochet the center of each daisy.",
-            "Create petals around each center.",
+            "Create petals around the center.",
             "Work the outer rounds to form granny squares.",
             "Repeat until you have enough squares for your blanket.",
             "Join the squares together.",

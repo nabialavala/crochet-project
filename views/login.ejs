@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Crochet Project</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+
+<body>
+    <header class="auth-header">
+        <a href="/" class="auth-brand">
+            <span class="logo-placeholder" aria-hidden="true"></span>
+            <span>Website Name</span>
+        </a>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-card">
+            <h1>Welcome Back!</h1>
+            <p class="auth-description">
+                Log in to your crochet account.
+            </p>
+
+            <% if (error) { %>
+                <p class="auth-error" role="alert">
+                    <%= error %>
+                </p>
+            <% } %>
+
+            <form action="/login" method="POST" class="auth-form">
+
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    autocomplete="username"
+                    value="<%= username || '' %>"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="auth-button">
+                    Log In
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="/register.html">Register</a>
+            </p>
+        </section>
+    </main>
+
+    <%- include("partials/footer") %>
+</body>
+</html>
