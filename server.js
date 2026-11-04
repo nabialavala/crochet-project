@@ -71,13 +71,21 @@ const placeholderPages = [
     { path: "/contact", title: "Contact" },
     { path: "/tracker", title: "My Tracker" },
     { path: "/saved", title: "Saved Projects" },
-    { path: "/profile", title: "My Profile" }
 ];
 
 placeholderPages.forEach((page) => {
     app.get(page.path, (req, res) => {
         res.render("placeholder", { title: page.title });
     });
+});
+
+// Display profile
+app.get("/profile", (req, res) => {
+    if (!req.session.user) {
+        return res.redirect("/login.html");
+    }
+
+    res.render("profile");
 });
 
 // Display registration page
@@ -252,7 +260,7 @@ app.post("/login", async (req, res) => {
 });
 
 // Log out
-app.post("/logout", (req, res) => {
+app.all("/logout", (req, res) => {
     req.session.destroy((err) => {
         if (err) {
             console.error("Logout error:", err);
