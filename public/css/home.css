@@ -266,3 +266,14 @@
     object-fit: contain;
     border-radius: 16px;
 }
+
+/* Recorded website demonstration */
+.demo-video {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 16px;
+    background: #000;
+}
