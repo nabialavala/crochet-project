@@ -9,7 +9,12 @@
         <%- include('partials/navbar') %>
 
         <section class="page-content">
-            <h1>Discover Projects</h1>
+            <div class="discover-heading">
+                <h1>Discover Projects</h1>
+                <% if (user) { %>
+                    <a class="create-project-button" href="/projects/new">+ Create Project</a>
+                <% } %>
+            </div>
 
             <form action="/discover" method="GET">
 
@@ -304,7 +309,7 @@
                             <% if (hasScore) { %>
 
                                 <span class="match-percentage">
-                                    <%= (project.score * 100).toFixed(1) %>%
+                                    <%= (project.score * 100).toFixed(1) %>% Match
                                 </span>
 
                             <% } %>

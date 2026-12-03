@@ -8,6 +8,7 @@
 
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/project-details.css">
+    <link rel="stylesheet" href="/css/personal-projects.css">
 </head>
 
 <body>
@@ -72,16 +73,31 @@
                     <% } %>
                 </section>
 
-                <section class="project-save">
-                    <% if (isLoggedIn) { %>
-                        <button type="button" id="save-project">
-                            Save Project
-                        </button>
-                    <% } else { %>
-                        <p>Log in to save this project.</p>
-                    <% } %>
+                <% if (user && project.user_id === user.userId) { %>
+                    <section class="project-owner-actions">
+                        <a class="edit-project-button" href="/projects/<%= project.slug %>/edit">Edit Project</a>
+                        <form method="POST" action="/projects/<%= project.slug %>/delete"
+                              onsubmit="return confirm('Delete this project permanently?');">
+                            <button class="delete-project-button" type="submit">Delete Project</button>
+                        </form>
+                    </section>
+                <% } %>
 
-                    <p id="save-message" role="status" aria-live="polite"></p>
+                <section class="project-save personal-actions">
+                    <% if (isLoggedIn) { %>
+                        <form method="POST" action="/projects/<%= project.slug %>/<%= isSaved ? 'unsave' : 'save' %>">
+                            <button class="personal-button save-button" type="submit"><%= isSaved ? 'Remove Bookmark' : 'Save Project' %></button>
+                        </form>
+                        <% if (isTracked) { %>
+                            <a class="personal-button track-button" href="/tracker">View in My Tracker</a>
+                        <% } else { %>
+                            <form method="POST" action="/projects/<%= project.slug %>/track">
+                                <button class="personal-button track-button" type="submit">Add to My Tracker</button>
+                            </form>
+                        <% } %>
+                    <% } else { %>
+                        <p><a href="/login.html">Log in</a> to save or track this project.</p>
+                    <% } %>
                 </section>
 
                 <a
@@ -98,6 +114,5 @@
 
     <%- include('partials/footer') %>
 
-    <script src="/js/project-details.js"></script>
 </body>
 </html>

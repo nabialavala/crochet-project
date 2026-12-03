@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= editing ? "Edit Project" : "Create Project" %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    <main class="auth-main">
+        <section class="auth-card">
+            <h1><%= editing ? "Edit Project" : "Create Project" %></h1>
+            <% if (error) { %><p class="auth-error" role="alert"><%= error %></p><% } %>
+            <form class="auth-form" method="POST" enctype="multipart/form-data" action="<%= editing ? '/projects/' + project.slug + '/edit' : '/projects/new' %>">
+                <label for="title">Project Title</label>
+                <input id="title" name="title" maxlength="255" value="<%= project.title || '' %>" required>
+                <label for="photo">Project Photo (optional)</label>
+                <% if (editing && project.image) { %>
+                    <img src="<%= project.image %>" alt="Current project photo">
+                    <p>Choose a new photo only if you want to replace the current one.</p>
+                <% } %>
+                <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                <p>JPEG, PNG, WebP or GIF, up to 5 MB.</p>
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" required><%= project.description || '' %></textarea>
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <% categories.forEach(value => { %>
+                        <option <%= project.category === value ? 'selected' : '' %>><%= value %></option>
+                    <% }); %>
+                </select>
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty" name="difficulty" required>
+                    <% difficulties.forEach(value => { %>
+                        <option <%= project.difficulty === value ? 'selected' : '' %>><%= value %></option>
+                    <% }); %>
+                </select>
+                <label for="materials">Materials (one per line)</label>
+                <textarea id="materials" name="materials" rows="4" required><%= project.materials || '' %></textarea>
+                <label for="yarn">Yarn Type</label>
+                <input id="yarn" name="yarn" maxlength="255" value="<%= project.yarn || '' %>">
+                <label for="hook">Hook Size</label>
+                <input id="hook" name="hook" maxlength="100" value="<%= project.hook || '' %>">
+                <label for="instructions">Instructions (one step per line)</label>
+                <textarea id="instructions" name="instructions" rows="6" required><%= project.instructions || '' %></textarea>
+                <label for="estimated_cost">Estimated Cost ($)</label>
+                <input id="estimated_cost" name="estimated_cost" type="number" min="0" max="99999999.99" step="0.01" value="<%= project.estimated_cost ?? 0 %>" required>
+                <label for="estimated_hours">Estimated Time (Hours)</label>
+                <input id="estimated_hours" name="estimated_hours" type="number" min="0" max="99999999.99" step="0.01" value="<%= project.estimated_hours ?? 0 %>" required>
+                <label for="tags">Tags (comma separated)</label>
+                <input id="tags" name="tags" value="<%= project.tags || '' %>">
+                <button class="auth-button" type="submit"><%= editing ? "Save Changes" : "Publish Project" %></button>
+                <a href="<%= editing ? '/projects/' + project.slug : '/discover' %>">Cancel</a>
+            </form>
+        </section>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>

@@ -101,3 +101,27 @@
 .project-empty-state p {
     margin: 20px 0;
 }
+
+/* Project owner actions */
+.project-owner-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0;
+}
+.edit-project-button, .delete-project-button {
+    display: inline-block;
+    color: var(--warm-brown);
+    border: 1px solid var(--warm-brown);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font: inherit;
+    font-style: normal;
+    text-decoration: none;
+    cursor: pointer;
+}
+.edit-project-button { background-color: var(--butter-yellow); }
+.delete-project-button { background-color: var(--dusty-rose); }
+.edit-project-button:hover, .delete-project-button:hover { filter: brightness(0.95); }

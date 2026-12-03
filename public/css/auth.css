@@ -64,7 +64,9 @@
     font-size: 15px;
 }
 
-.auth-form input {
+.auth-form input,
+.auth-form textarea,
+.auth-form select {
     width: 100%;
     padding: 12px;
     border: 1px solid var(--dusty-rose);
@@ -74,7 +76,9 @@
     font-size: 15px;
 }
 
-.auth-form input:focus {
+.auth-form input:focus,
+.auth-form textarea:focus,
+.auth-form select:focus {
     outline: 2px solid var(--lavender);
     outline-offset: 2px;
 }

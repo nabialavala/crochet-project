@@ -2,7 +2,10 @@ require("dotenv").config();
 
 const express = require("express");
 const path = require("path");
+const fs = require("fs/promises");
+const multer = require("multer");
 const bcrypt = require("bcrypt");
+const { randomUUID } = require("crypto");
 const session = require("express-session");
 const db = require("./db");
 const crochetProjects = require("./data/projects.json");
@@ -41,18 +44,24 @@ app.use((req, res, next) => {
 });
 
 // Display homepage
-app.get("/", (req, res) => {
+app.get("/", async (req, res) => {
     const loginSuccess = req.session.loginSuccess === true;
 
     if (loginSuccess) {
         delete req.session.loginSuccess;
     }
 
-    res.render("index", { loginSuccess });
+    const [rows] = await db.execute(`
+        SELECT * FROM projects
+        ORDER BY CASE WHEN image IS NULL OR image = '' OR image IN ('/images/coming-soon.jpg', '/images/Placeholder.png') THEN 1 ELSE 0 END,
+                 project_id DESC
+        LIMIT 4
+    `);
+    res.render("index", { loginSuccess, featuredProjects: rows.map(formatProject) });
 });
 
 // Display Discover page with AI recommendations
-app.get("/discover", (req, res) => {
+app.get("/discover", async (req, res) => {
     const preferences = {
         category: String(req.query.category || "all"),
         skill: String(req.query.skill || ""),
@@ -64,12 +73,8 @@ app.get("/discover", (req, res) => {
     const search = String(req.query.search || "");
     const useAI = req.query.recommend === "1";
 
-    let projects = crochetProjects.map(project => ({
-        image: "/images/coming-soon.jpg",
-        description: `${project.category} crochet project.`,
-        ...sampleProjects[project.slug],
-        ...project
-    }));
+    const [rows] = await db.execute("SELECT * FROM projects ORDER BY project_id");
+    let projects = rows.map(formatProject);
 
     projects = searchProjects(search, projects);
 
@@ -104,8 +109,6 @@ app.get("/about", (req, res) => {
 // Temporary placeholder pages
 const placeholderPages = [
     { path: "/contact", title: "Contact" },
-    { path: "/tracker", title: "My Tracker" },
-    { path: "/saved", title: "Saved Projects" },
 ];
 
 placeholderPages.forEach((page) => {
@@ -311,7 +314,7 @@ app.all("/logout", (req, res) => {
 const sampleProjects = {
     "strawberry-plushie": {
         title: "Strawberry Plushie",
-        image: "/images/coming-soon.jpg",
+        image: "/images/Placeholder.png",
         description: "Create an adorable strawberry plushie using basic crochet stitches. Perfect for beginners learning amigurumi.",
         difficulty: "Beginner",
         materials: [
@@ -333,7 +336,7 @@ const sampleProjects = {
 
     "sunflower-tote-bag": {
         title: "Sunflower Tote Bag",
-        image: "/images/coming-soon.jpg",
+        image: "/images/Placeholder.png",
         description: "Make a reusable tote bag featuring colorful sunflower granny squares. A practical accessory for everyday use.",
         difficulty: "Intermediate",
         materials: [
@@ -355,7 +358,7 @@ const sampleProjects = {
 
     "crochet-bucket-hat": {
         title: "Crochet Bucket Hat",
-        image: "/images/coming-soon.jpg",
+        image: "/images/Placeholder.png",
         description: "Crochet a stylish bucket hat using simple stitches. Customize it with your favorite yarn colors.",
         difficulty: "Beginner",
         materials: [
@@ -376,7 +379,7 @@ const sampleProjects = {
 
     "daisy-granny-square-blanket": {
         title: "Daisy Granny Square Blanket",
-        image: "/images/coming-soon.jpg",
+        image: "/images/Placeholder.png",
         description: "Create a cozy blanket by joining individual daisy granny squares. A relaxing project that builds your crochet skills.",
         difficulty: "Expert",
         materials: [
@@ -397,39 +400,239 @@ const sampleProjects = {
     }
 };
 
-// Display individual crochet project details
-app.get("/projects/:slug", (req, res) => {
-    const catalogProject = crochetProjects.find(
-        project => project.slug === req.params.slug
-    );
-
-    const isLoggedIn = Boolean(req.session.user?.userId);
-
-    if (!catalogProject) {
-        return res.status(404).render("project-details", {
-            project: null,
-            isLoggedIn
-        });
-    }
-
-    const project = {
-        image: "/images/coming-soon.jpg",
-        description: `${catalogProject.category} crochet project.`,
-        materials: [],
-        instructions: [],
-        yarn: "Coming soon",
-        hook: "Coming soon",
-        ...sampleProjects[catalogProject.slug],
-        ...catalogProject
+// Convert database rows to the existing Discover and details format.
+function formatProject(row) {
+    const lines = value => String(value || "").split(/\r?\n/).filter(Boolean);
+    return {
+        ...row,
+        id: row.project_id,
+        materials: lines(row.materials),
+        instructions: lines(row.instructions),
+        tags: String(row.tags || "").split(",").map(tag => tag.trim()).filter(Boolean),
+        estimatedCost: Number(row.estimated_cost),
+        estimatedHours: Number(row.estimated_hours),
+        image: (!row.image || row.image === "/images/coming-soon.jpg") ? "/images/Placeholder.png" : row.image
     };
+}
 
-    res.render("project-details", {
-        project,
-        isLoggedIn
+// Import the original sample catalog without overwriting existing records.
+async function seedProjects() {
+    for (const original of crochetProjects) {
+        const project = { ...sampleProjects[original.slug], ...original };
+        await db.execute(
+            `INSERT INTO projects
+            (slug, title, description, category, difficulty, materials, yarn, hook,
+             instructions, image, estimated_cost, estimated_hours, tags)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE slug = slug`,
+            [project.slug, project.title, project.description || `${project.category} crochet project.`,
+             project.category, project.difficulty, (project.materials || []).join("\n"),
+             project.yarn || "", project.hook || "", (project.instructions || []).join("\n"),
+             project.image || "/images/Placeholder.png", project.estimatedCost,
+             project.estimatedHours, project.tags.join(", ")]
+        );
+    }
+}
+
+function requireLogin(req, res, next) {
+    if (!req.session.user?.userId) return res.redirect("/login.html");
+    next();
+}
+
+const categories = ["Amigurumi", "Accessories", "Clothing", "Home Decor", "Bags", "Blankets"];
+const difficulties = ["Beginner", "Intermediate", "Expert"];
+
+function readProjectForm(body) {
+    const data = {};
+    for (const key of ["title", "description", "category", "difficulty", "materials", "yarn", "hook", "instructions", "tags", "estimated_cost", "estimated_hours"]) {
+        data[key] = String(body[key] ?? "").trim();
+    }
+    return data;
+}
+
+function validProject(p) {
+    return p.title && p.title.length <= 255 && p.description && p.materials && p.instructions &&
+        categories.includes(p.category) && difficulties.includes(p.difficulty) &&
+        p.yarn.length <= 255 && p.hook.length <= 100 &&
+        [p.description, p.materials, p.instructions, p.tags].every(v => Buffer.byteLength(v) <= 65000) &&
+        [p.estimated_cost, p.estimated_hours].every(v => v !== "" && Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 99999999.99);
+}
+
+function projectValues(p) {
+    return [p.title, p.description, p.category, p.difficulty, p.materials,
+        p.yarn, p.hook, p.instructions, Number(p.estimated_cost), Number(p.estimated_hours), p.tags];
+}
+
+function renderProjectForm(res, project, editing, error = null) {
+    return res.status(error ? 400 : 200).render("project-form", { project, editing, error, categories, difficulties });
+}
+
+// Validate optional project photo uploads before writing them to disk.
+const uploadPhoto = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 20, fieldSize: 65536 }
+}).single("photo");
+
+function photoExtension(file) {
+    if (!file) return null;
+    const b = file.buffer;
+    if (b.length >= 3 && b[0] === 255 && b[1] === 216 && b[2] === 255) return ".jpg";
+    if (b.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return ".png";
+    if (["GIF87a", "GIF89a"].includes(b.toString("ascii", 0, 6))) return ".gif";
+    if (b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") return ".webp";
+    return null;
+}
+
+function readPhoto(req, res, next) {
+    uploadPhoto(req, res, err => {
+        if (err || (req.file && !photoExtension(req.file))) {
+            const project = { ...readProjectForm(req.body || {}), ...(req.project ? { slug: req.project.slug, image: req.project.image } : {}) };
+            return renderProjectForm(res, project, Boolean(req.project), "Choose a JPEG, PNG, WebP or GIF photo no larger than 5 MB.");
+        }
+        next();
     });
+}
+
+async function storePhoto(file, fallback = "/images/Placeholder.png") {
+    if (!file) return fallback;
+    const name = randomUUID() + photoExtension(file);
+    const folder = path.join(__dirname, "public", "uploads");
+    await fs.mkdir(folder, { recursive: true });
+    await fs.writeFile(path.join(folder, name), file.buffer, { flag: "wx" });
+    return `/uploads/${name}`;
+}
+
+// Create a project (logged-in users only).
+app.get("/projects/new", requireLogin, (req, res) => {
+    renderProjectForm(res, { estimated_cost: 0, estimated_hours: 0 }, false);
 });
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+app.post("/projects/new", requireLogin, readPhoto, async (req, res) => {
+    const project = readProjectForm(req.body);
+    if (!validProject(project)) return renderProjectForm(res, project, false, "Please complete all required fields with valid values.");
+    const slug = randomUUID();
+    const image = await storePhoto(req.file);
+    await db.execute(
+        `INSERT INTO projects (user_id, slug, title, description, category, difficulty,
+         materials, yarn, hook, instructions, estimated_cost, estimated_hours, tags, image)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [req.session.user.userId, slug, ...projectValues(project), image]
+    );
+    res.redirect(`/projects/${slug}`);
+});
+
+async function requireOwner(req, res, next) {
+    const [rows] = await db.execute("SELECT * FROM projects WHERE slug = ?", [req.params.slug]);
+    if (!rows.length) return res.status(404).send("Project not found.");
+    if (rows[0].user_id !== req.session.user.userId) return res.status(403).send("You can only modify your own projects.");
+    req.project = rows[0];
+    next();
+}
+
+app.get("/projects/:slug/edit", requireLogin, requireOwner, (req, res) => {
+    renderProjectForm(res, req.project, true);
+});
+
+app.post("/projects/:slug/edit", requireLogin, requireOwner, readPhoto, async (req, res) => {
+    const project = { ...readProjectForm(req.body), slug: req.params.slug, image: req.project.image };
+    if (!validProject(project)) return renderProjectForm(res, project, true, "Please complete all required fields with valid values.");
+    const image = await storePhoto(req.file, (!req.project.image || req.project.image === "/images/coming-soon.jpg") ? "/images/Placeholder.png" : req.project.image);
+    await db.execute(
+        `UPDATE projects SET title = ?, description = ?, category = ?, difficulty = ?,
+         materials = ?, yarn = ?, hook = ?, instructions = ?, estimated_cost = ?,
+         estimated_hours = ?, tags = ?, image = ? WHERE slug = ? AND user_id = ?`,
+        [...projectValues(project), image, project.slug, req.session.user.userId]
+    );
+    res.redirect(`/projects/${project.slug}`);
+});
+
+app.post("/projects/:slug/delete", requireLogin, requireOwner, async (req, res) => {
+    await db.execute("DELETE FROM projects WHERE slug = ? AND user_id = ?", [req.params.slug, req.session.user.userId]);
+    res.redirect("/discover");
+});
+
+// Personal project lists: every query is scoped to the logged-in user.
+app.get("/saved", requireLogin, async (req, res) => {
+    const [rows] = await db.execute(`SELECT p.*, t.status AS tracker_status
+        FROM saved_projects s JOIN projects p ON p.project_id = s.project_id
+        LEFT JOIN tracked_projects t ON t.project_id = p.project_id AND t.user_id = s.user_id
+        WHERE s.user_id = ? ORDER BY p.title`, [req.session.user.userId]);
+    res.render("personal-projects", { projects: rows.map(formatProject), tracking: false });
+});
+
+app.get("/tracker", requireLogin, async (req, res) => {
+    const [rows] = await db.execute(`SELECT p.*, t.status AS tracker_status
+        FROM tracked_projects t JOIN projects p ON p.project_id = t.project_id
+        WHERE t.user_id = ? ORDER BY p.title`, [req.session.user.userId]);
+    res.render("personal-projects", { projects: rows.map(formatProject), tracking: true });
+});
+
+async function requireProject(req, res, next) {
+    const [rows] = await db.execute("SELECT project_id FROM projects WHERE slug = ?", [req.params.slug]);
+    if (!rows.length) return res.status(404).send("Project not found.");
+    req.projectId = rows[0].project_id;
+    next();
+}
+
+app.post("/projects/:slug/save", requireLogin, requireProject, async (req, res) => {
+    await db.execute(`INSERT INTO saved_projects (user_id, project_id) VALUES (?, ?)
+        ON DUPLICATE KEY UPDATE project_id = saved_projects.project_id`, [req.session.user.userId, req.projectId]);
+    res.redirect(`/projects/${req.params.slug}`);
+});
+
+app.post("/projects/:slug/unsave", requireLogin, requireProject, async (req, res) => {
+    await db.execute("DELETE FROM saved_projects WHERE user_id = ? AND project_id = ?", [req.session.user.userId, req.projectId]);
+    res.redirect(req.body.from === "saved" ? "/saved" : `/projects/${req.params.slug}`);
+});
+
+app.post("/projects/:slug/track", requireLogin, requireProject, async (req, res) => {
+    await db.execute(`INSERT INTO tracked_projects (user_id, project_id) VALUES (?, ?)
+        ON DUPLICATE KEY UPDATE project_id = tracked_projects.project_id`, [req.session.user.userId, req.projectId]);
+    res.redirect("/tracker");
+});
+
+app.post("/projects/:slug/status", requireLogin, requireProject, async (req, res) => {
+    const status = req.body.status;
+    if (!["Not Started", "In Progress", "Completed"].includes(status)) return res.status(400).send("Invalid project status.");
+    await db.execute("UPDATE tracked_projects SET status = ? WHERE user_id = ? AND project_id = ?", [status, req.session.user.userId, req.projectId]);
+    res.redirect("/tracker");
+});
+
+app.post("/projects/:slug/untrack", requireLogin, requireProject, async (req, res) => {
+    await db.execute("DELETE FROM tracked_projects WHERE user_id = ? AND project_id = ?", [req.session.user.userId, req.projectId]);
+    res.redirect("/tracker");
+});
+
+// Display individual crochet project details from the database.
+app.get("/projects/:slug", async (req, res) => {
+    const [rows] = await db.execute("SELECT * FROM projects WHERE slug = ?", [req.params.slug]);
+    const isLoggedIn = Boolean(req.session.user?.userId);
+    const project = rows.length ? formatProject(rows[0]) : null;
+    let isSaved = false;
+    let isTracked = false;
+    if (project && isLoggedIn) {
+        const params = [req.session.user.userId, project.project_id];
+        const [saved] = await db.execute("SELECT 1 FROM saved_projects WHERE user_id = ? AND project_id = ?", params);
+        const [tracked] = await db.execute("SELECT 1 FROM tracked_projects WHERE user_id = ? AND project_id = ?", params);
+        isSaved = saved.length > 0;
+        isTracked = tracked.length > 0;
+    }
+    res.status(project ? 200 : 404).render("project-details", { project, isLoggedIn, isSaved, isTracked });
+});
+
+// Handle unexpected server errors.
+app.use((err, req, res, next) => {
+    console.error(err);
+    if (res.headersSent) return next(err);
+    res.status(500).send("Something went wrong. Please try again.");
+});
+
+// Start server after the sample catalog is available in the database.
+seedProjects().then(() => {
+    app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
+}).catch(err => {
+    console.error("Unable to initialize projects:", err.message);
+    process.exit(1);
 });

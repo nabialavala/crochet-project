@@ -94,3 +94,11 @@
         font-size: 18px;
     }
 }
+
+/* Inspiration photo */
+.inspiration-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}

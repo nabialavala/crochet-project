@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crochet Project</title>
+    <title>Sini Weenie's Crochet Genie</title>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/home.css">
 </head>
@@ -35,7 +35,7 @@
         <!-- 1. WELCOME SECTION -->
         <section class="home-welcome">
             <div class="welcome-text">
-                <h1>Website Name</h1>
+                <h1>Sini Weenie's Crochet Genie</h1>
                 <p>
                     Discover your next crochet project! Explore creative
                     patterns, save your favorites, and track your progress,
@@ -47,10 +47,7 @@
             </div>
 
             <div class="welcome-image">
-                <!-- Crochet workspace photo will go here -->
-                <div class="image-placeholder">
-                    Crochet Workspace Photo
-                </div>
+                <img class="workspace-photo" src="/images/Workspace.jpg" alt="Crochet workspace">
             </div>
         </section>
 
@@ -66,45 +63,19 @@
 
                 <div class="featured-project-list">
 
-                    <article class="featured-card">
-                        <div class="project-image-placeholder">
-                            Project Photo
-                        </div>
-                        <h3>Granny Square Blanket</h3>
-                        <a href="/discover" class="home-button">
-                            View Project
-                        </a>
-                    </article>
-
-                    <article class="featured-card">
-                        <div class="project-image-placeholder">
-                            Project Photo
-                        </div>
-                        <h3>Crochet Tote Bag</h3>
-                        <a href="/discover" class="home-button">
-                            View Project
-                        </a>
-                    </article>
-
-                    <article class="featured-card">
-                        <div class="project-image-placeholder">
-                            Project Photo
-                        </div>
-                        <h3>Crochet Plush Bunny</h3>
-                        <a href="/discover" class="home-button">
-                            View Project
-                        </a>
-                    </article>
-
-                    <article class="featured-card">
-                        <div class="project-image-placeholder">
-                            Project Photo
-                        </div>
-                        <h3>Crochet Bucket Hat</h3>
-                        <a href="/discover" class="home-button">
-                            View Project
-                        </a>
-                    </article>
+                    <% featuredProjects.forEach(project => { %>
+                        <article class="featured-card">
+                            <img class="featured-project-image" src="<%= project.image %>"
+                                 alt="<%= project.title %>">
+                            <h3><%= project.title %></h3>
+                            <a href="/projects/<%= project.slug %>" class="home-button">
+                                View Project
+                            </a>
+                        </article>
+                    <% }) %>
+                    <% if (!featuredProjects.length) { %>
+                        <p>No featured projects yet.</p>
+                    <% } %>
 
                 </div>
 

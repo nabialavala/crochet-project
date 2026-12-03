@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= tracking ? 'My Tracker' : 'Saved Projects' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/personal-projects.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    <main class="page-content personal-page">
+        <h1><%= tracking ? 'My Tracker' : 'Saved Projects' %></h1>
+        <% if (!projects.length) { %>
+            <p class="personal-empty"><%= tracking ? 'You have not started tracking any projects yet.' : 'You have not saved any projects yet.' %></p>
+            <a class="personal-button track-button" href="/discover">Discover Projects</a>
+        <% } else { %>
+            <div class="personal-grid">
+                <% projects.forEach(project => { %>
+                    <article class="personal-card">
+                        <a href="/projects/<%= project.slug %>"><img src="<%= project.image %>" alt="<%= project.title %>"></a>
+                        <h2><a href="/projects/<%= project.slug %>"><%= project.title %></a></h2>
+                        <p><%= project.description %></p>
+                        <div class="personal-actions">
+                            <% if (tracking) { %>
+                                <form class="status-form" method="POST" action="/projects/<%= project.slug %>/status">
+                                    <label for="status-<%= project.id %>">Project Status</label>
+                                    <select id="status-<%= project.id %>" name="status">
+                                        <% ['Not Started', 'In Progress', 'Completed'].forEach(status => { %>
+                                            <option <%= project.tracker_status === status ? 'selected' : '' %>><%= status %></option>
+                                        <% }) %>
+                                    </select>
+                                    <button class="personal-button track-button" type="submit">Update Status</button>
+                                </form>
+                                <form method="POST" action="/projects/<%= project.slug %>/untrack" onsubmit="return confirm('Remove this project from your tracker?');">
+                                    <button class="personal-button remove-button" type="submit">Remove from Tracker</button>
+                                </form>
+                            <% } else { %>
+                                <% if (project.tracker_status) { %>
+                                    <a class="personal-button track-button" href="/tracker">View in My Tracker</a>
+                                <% } else { %>
+                                    <form method="POST" action="/projects/<%= project.slug %>/track">
+                                        <button class="personal-button track-button" type="submit">Add to My Tracker</button>
+                                    </form>
+                                <% } %>
+                                <form method="POST" action="/projects/<%= project.slug %>/unsave">
+                                    <input type="hidden" name="from" value="saved">
+                                    <button class="personal-button remove-button" type="submit">Remove Bookmark</button>
+                                </form>
+                            <% } %>
+                            <a href="/projects/<%= project.slug %>">View Project Instructions</a>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>
