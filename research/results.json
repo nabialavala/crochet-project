@@ -1,0 +1,1897 @@
+{
+    "configuration": {
+        "profiles": 12,
+        "methods": 3,
+        "topK": 5,
+        "runsPerTest": 100
+    },
+    "profiles": [
+        {
+            "id": 1,
+            "category": "Amigurumi",
+            "skill": "beginner",
+            "budget": 10,
+            "time": 3,
+            "tags": [
+                "cute"
+            ]
+        },
+        {
+            "id": 2,
+            "category": "Accessories",
+            "skill": "beginner",
+            "budget": 5,
+            "time": 2,
+            "tags": [
+                "gift"
+            ]
+        },
+        {
+            "id": 3,
+            "category": "Clothing",
+            "skill": "intermediate",
+            "budget": 30,
+            "time": 15,
+            "tags": [
+                "summer"
+            ]
+        },
+        {
+            "id": 4,
+            "category": "Home Decor",
+            "skill": "intermediate",
+            "budget": 20,
+            "time": 8,
+            "tags": [
+                "cozy"
+            ]
+        },
+        {
+            "id": 5,
+            "category": "Bags",
+            "skill": "expert",
+            "budget": 40,
+            "time": 20,
+            "tags": [
+                "fashion"
+            ]
+        },
+        {
+            "id": 6,
+            "category": "Blankets",
+            "skill": "expert",
+            "budget": 60,
+            "time": 40,
+            "tags": [
+                "winter"
+            ]
+        },
+        {
+            "id": 7,
+            "skill": "beginner",
+            "budget": 15,
+            "time": 5,
+            "tags": [
+                "halloween"
+            ]
+        },
+        {
+            "id": 8,
+            "skill": "intermediate",
+            "budget": 25,
+            "time": 10,
+            "tags": [
+                "animals"
+            ]
+        },
+        {
+            "id": 9,
+            "skill": "beginner",
+            "budget": 8,
+            "time": 2,
+            "tags": [
+                "pink"
+            ]
+        },
+        {
+            "id": 10,
+            "skill": "expert",
+            "budget": 50,
+            "time": 30,
+            "tags": [
+                "christmas"
+            ]
+        },
+        {
+            "id": 11,
+            "category": "Clothing",
+            "skill": "beginner",
+            "budget": 10,
+            "time": 3
+        },
+        {
+            "id": 12,
+            "category": "Amigurumi",
+            "skill": "intermediate",
+            "budget": 15,
+            "time": 6,
+            "tags": [
+                "food",
+                "cute"
+            ]
+        }
+    ],
+    "results": [
+        {
+            "profile": 1,
+            "method": "traditional",
+            "precision": 0.8,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.14503600000000005
+        },
+        {
+            "profile": 1,
+            "method": "personalized",
+            "precision": 0.8,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.07853300000000005
+        },
+        {
+            "profile": 1,
+            "method": "constraint-aware",
+            "precision": 0.8,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.07184800000000009
+        },
+        {
+            "profile": 2,
+            "method": "traditional",
+            "precision": 0.4,
+            "violationRate": 0.4,
+            "totalViolations": 2,
+            "executionTime": 0.06769100000000008
+        },
+        {
+            "profile": 2,
+            "method": "personalized",
+            "precision": 0.4,
+            "violationRate": 0.4,
+            "totalViolations": 2,
+            "executionTime": 0.05365799999999993
+        },
+        {
+            "profile": 2,
+            "method": "constraint-aware",
+            "precision": 0.4,
+            "violationRate": 0.2,
+            "totalViolations": 1,
+            "executionTime": 0.09118700000000005
+        },
+        {
+            "profile": 3,
+            "method": "traditional",
+            "precision": 0.4,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.06743899999999997
+        },
+        {
+            "profile": 3,
+            "method": "personalized",
+            "precision": 0.4,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.04691500000000005
+        },
+        {
+            "profile": 3,
+            "method": "constraint-aware",
+            "precision": 0.4,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.044694999999999964
+        },
+        {
+            "profile": 4,
+            "method": "traditional",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.044551000000000014
+        },
+        {
+            "profile": 4,
+            "method": "personalized",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.04537500000000008
+        },
+        {
+            "profile": 4,
+            "method": "constraint-aware",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.057232000000000054
+        },
+        {
+            "profile": 5,
+            "method": "traditional",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.043791000000000226
+        },
+        {
+            "profile": 5,
+            "method": "personalized",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.045009000000000014
+        },
+        {
+            "profile": 5,
+            "method": "constraint-aware",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.041160999999999885
+        },
+        {
+            "profile": 6,
+            "method": "traditional",
+            "precision": 0.2,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.03970200000000006
+        },
+        {
+            "profile": 6,
+            "method": "personalized",
+            "precision": 0.2,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.03870800000000003
+        },
+        {
+            "profile": 6,
+            "method": "constraint-aware",
+            "precision": 0.2,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.04080199999999991
+        },
+        {
+            "profile": 7,
+            "method": "traditional",
+            "precision": 0.4,
+            "violationRate": 0.4,
+            "totalViolations": 4,
+            "executionTime": 0.05273600000000016
+        },
+        {
+            "profile": 7,
+            "method": "personalized",
+            "precision": 0.4,
+            "violationRate": 0.2,
+            "totalViolations": 1,
+            "executionTime": 0.041098999999999816
+        },
+        {
+            "profile": 7,
+            "method": "constraint-aware",
+            "precision": 0.4,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.03946300000000008
+        },
+        {
+            "profile": 8,
+            "method": "traditional",
+            "precision": 1,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.054276999999999874
+        },
+        {
+            "profile": 8,
+            "method": "personalized",
+            "precision": 1,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.08140299999999996
+        },
+        {
+            "profile": 8,
+            "method": "constraint-aware",
+            "precision": 1,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.081387
+        },
+        {
+            "profile": 9,
+            "method": "traditional",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.07869200000000007
+        },
+        {
+            "profile": 9,
+            "method": "personalized",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.07253800000000013
+        },
+        {
+            "profile": 9,
+            "method": "constraint-aware",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.04113499999999988
+        },
+        {
+            "profile": 10,
+            "method": "traditional",
+            "precision": 0.4,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.03839100000000002
+        },
+        {
+            "profile": 10,
+            "method": "personalized",
+            "precision": 0.4,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.04188000000000017
+        },
+        {
+            "profile": 10,
+            "method": "constraint-aware",
+            "precision": 0.4,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.047001999999999954
+        },
+        {
+            "profile": 11,
+            "method": "traditional",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.055238000000000224
+        },
+        {
+            "profile": 11,
+            "method": "personalized",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.05340399999999988
+        },
+        {
+            "profile": 11,
+            "method": "constraint-aware",
+            "precision": 0,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.032366000000000096
+        },
+        {
+            "profile": 12,
+            "method": "traditional",
+            "precision": 0.8,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.12174599999999998
+        },
+        {
+            "profile": 12,
+            "method": "personalized",
+            "precision": 0.8,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.08218199999999967
+        },
+        {
+            "profile": 12,
+            "method": "constraint-aware",
+            "precision": 0.8,
+            "violationRate": 0,
+            "totalViolations": 0,
+            "executionTime": 0.07143799999999999
+        }
+    ],
+    "summary": [
+        {
+            "method": "traditional",
+            "precisionPercent": 36.67,
+            "violationPercent": 6.67,
+            "totalViolations": 6,
+            "averageExecutionMs": 0.0674
+        },
+        {
+            "method": "personalized",
+            "precisionPercent": 36.67,
+            "violationPercent": 5,
+            "totalViolations": 3,
+            "averageExecutionMs": 0.0567
+        },
+        {
+            "method": "constraint-aware",
+            "precisionPercent": 36.67,
+            "violationPercent": 1.67,
+            "totalViolations": 1,
+            "averageExecutionMs": 0.055
+        }
+    ],
+    "details": [
+        {
+            "profile": 1,
+            "method": "traditional",
+            "project": "Strawberry Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "traditional",
+            "project": "Little Ghost",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "traditional",
+            "project": "Bee Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "traditional",
+            "project": "Octopus Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "traditional",
+            "project": "Bow Hair Clip",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "personalized",
+            "project": "Strawberry Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "personalized",
+            "project": "Little Ghost",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "personalized",
+            "project": "Bee Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "personalized",
+            "project": "Octopus Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "personalized",
+            "project": "Bow Hair Clip",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "constraint-aware",
+            "project": "Strawberry Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "constraint-aware",
+            "project": "Little Ghost",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "constraint-aware",
+            "project": "Bee Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "constraint-aware",
+            "project": "Octopus Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 1,
+            "method": "constraint-aware",
+            "project": "Bow Hair Clip",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 2,
+            "method": "traditional",
+            "project": "Mushroom Keychain",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 2,
+            "method": "traditional",
+            "project": "Heart Keychain",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 2,
+            "method": "traditional",
+            "project": "Bow Hair Clip",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 2,
+            "method": "traditional",
+            "project": "Drawstring Pouch",
+            "score": 0.7666666666666667,
+            "relevant": false,
+            "violations": [
+                "budget"
+            ]
+        },
+        {
+            "profile": 2,
+            "method": "traditional",
+            "project": "Flower Coasters",
+            "score": 0.7666666666666667,
+            "relevant": false,
+            "violations": [
+                "budget"
+            ]
+        },
+        {
+            "profile": 2,
+            "method": "personalized",
+            "project": "Mushroom Keychain",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 2,
+            "method": "personalized",
+            "project": "Heart Keychain",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 2,
+            "method": "personalized",
+            "project": "Bow Hair Clip",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 2,
+            "method": "personalized",
+            "project": "Drawstring Pouch",
+            "score": 0.8076923076923077,
+            "relevant": false,
+            "violations": [
+                "budget"
+            ]
+        },
+        {
+            "profile": 2,
+            "method": "personalized",
+            "project": "Flower Coasters",
+            "score": 0.8076923076923077,
+            "relevant": false,
+            "violations": [
+                "budget"
+            ]
+        },
+        {
+            "profile": 2,
+            "method": "constraint-aware",
+            "project": "Mushroom Keychain",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 2,
+            "method": "constraint-aware",
+            "project": "Heart Keychain",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 2,
+            "method": "constraint-aware",
+            "project": "Bow Hair Clip",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 2,
+            "method": "constraint-aware",
+            "project": "Pumpkin Coaster",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 2,
+            "method": "constraint-aware",
+            "project": "Drawstring Pouch",
+            "score": 0.39576923076923076,
+            "relevant": false,
+            "violations": [
+                "budget"
+            ]
+        },
+        {
+            "profile": 3,
+            "method": "traditional",
+            "project": "Summer Crop Top",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "traditional",
+            "project": "Mesh Cover-Up",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "traditional",
+            "project": "Sunflower Tote Bag",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "traditional",
+            "project": "Crochet Bucket Hat",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "traditional",
+            "project": "Mesh Beach Bag",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "personalized",
+            "project": "Summer Crop Top",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "personalized",
+            "project": "Mesh Cover-Up",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "personalized",
+            "project": "Sunflower Tote Bag",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "personalized",
+            "project": "Crochet Bucket Hat",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "personalized",
+            "project": "Mesh Beach Bag",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "constraint-aware",
+            "project": "Summer Crop Top",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "constraint-aware",
+            "project": "Mesh Cover-Up",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "constraint-aware",
+            "project": "Sunflower Tote Bag",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "constraint-aware",
+            "project": "Crochet Bucket Hat",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 3,
+            "method": "constraint-aware",
+            "project": "Mesh Beach Bag",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "traditional",
+            "project": "Pumpkin Coaster",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "traditional",
+            "project": "Winter Scarf",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "traditional",
+            "project": "Cable Beanie",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "traditional",
+            "project": "Flower Coasters",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "traditional",
+            "project": "Hanging Plant Holder",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "personalized",
+            "project": "Pumpkin Coaster",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "personalized",
+            "project": "Winter Scarf",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "personalized",
+            "project": "Cable Beanie",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "personalized",
+            "project": "Flower Coasters",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "personalized",
+            "project": "Hanging Plant Holder",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "constraint-aware",
+            "project": "Pumpkin Coaster",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "constraint-aware",
+            "project": "Winter Scarf",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "constraint-aware",
+            "project": "Cable Beanie",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "constraint-aware",
+            "project": "Flower Coasters",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 4,
+            "method": "constraint-aware",
+            "project": "Hanging Plant Holder",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "traditional",
+            "project": "Sunflower Tote Bag",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "traditional",
+            "project": "Spiderweb Bag",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "traditional",
+            "project": "Mesh Beach Bag",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "traditional",
+            "project": "Checkerboard Purse",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "traditional",
+            "project": "Drawstring Pouch",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "personalized",
+            "project": "Sunflower Tote Bag",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "personalized",
+            "project": "Spiderweb Bag",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "personalized",
+            "project": "Mesh Beach Bag",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "personalized",
+            "project": "Checkerboard Purse",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "personalized",
+            "project": "Drawstring Pouch",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "constraint-aware",
+            "project": "Sunflower Tote Bag",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "constraint-aware",
+            "project": "Spiderweb Bag",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "constraint-aware",
+            "project": "Mesh Beach Bag",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "constraint-aware",
+            "project": "Checkerboard Purse",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 5,
+            "method": "constraint-aware",
+            "project": "Drawstring Pouch",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "traditional",
+            "project": "Chunky Throw",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "traditional",
+            "project": "Winter Scarf",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "traditional",
+            "project": "Cable Beanie",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "traditional",
+            "project": "Ribbed Sweater",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "traditional",
+            "project": "Christmas Stocking",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "personalized",
+            "project": "Chunky Throw",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "personalized",
+            "project": "Winter Scarf",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "personalized",
+            "project": "Cable Beanie",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "personalized",
+            "project": "Ribbed Sweater",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "personalized",
+            "project": "Christmas Stocking",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "constraint-aware",
+            "project": "Chunky Throw",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "constraint-aware",
+            "project": "Winter Scarf",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "constraint-aware",
+            "project": "Cable Beanie",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "constraint-aware",
+            "project": "Ribbed Sweater",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 6,
+            "method": "constraint-aware",
+            "project": "Christmas Stocking",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "traditional",
+            "project": "Little Ghost",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "traditional",
+            "project": "Pumpkin Coaster",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "traditional",
+            "project": "Black Cat Plushie",
+            "score": 0.875,
+            "relevant": false,
+            "violations": [
+                "skill"
+            ]
+        },
+        {
+            "profile": 7,
+            "method": "traditional",
+            "project": "Spiderweb Bag",
+            "score": 0.7916666666666667,
+            "relevant": false,
+            "violations": [
+                "skill",
+                "budget",
+                "time"
+            ]
+        },
+        {
+            "profile": 7,
+            "method": "traditional",
+            "project": "Strawberry Plushie",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "personalized",
+            "project": "Little Ghost",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "personalized",
+            "project": "Pumpkin Coaster",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "personalized",
+            "project": "Black Cat Plushie",
+            "score": 0.8636363636363636,
+            "relevant": false,
+            "violations": [
+                "skill"
+            ]
+        },
+        {
+            "profile": 7,
+            "method": "personalized",
+            "project": "Strawberry Plushie",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "personalized",
+            "project": "Crochet Bucket Hat",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "constraint-aware",
+            "project": "Little Ghost",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "constraint-aware",
+            "project": "Pumpkin Coaster",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "constraint-aware",
+            "project": "Strawberry Plushie",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "constraint-aware",
+            "project": "Crochet Bucket Hat",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 7,
+            "method": "constraint-aware",
+            "project": "Bee Plushie",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "traditional",
+            "project": "Black Cat Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "traditional",
+            "project": "Bee Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "traditional",
+            "project": "Octopus Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "traditional",
+            "project": "Teddy Bear",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "traditional",
+            "project": "Bunny Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "personalized",
+            "project": "Black Cat Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "personalized",
+            "project": "Bee Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "personalized",
+            "project": "Octopus Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "personalized",
+            "project": "Teddy Bear",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "personalized",
+            "project": "Bunny Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "constraint-aware",
+            "project": "Black Cat Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "constraint-aware",
+            "project": "Bee Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "constraint-aware",
+            "project": "Octopus Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "constraint-aware",
+            "project": "Teddy Bear",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 8,
+            "method": "constraint-aware",
+            "project": "Bunny Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "traditional",
+            "project": "Strawberry Plushie",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "traditional",
+            "project": "Little Ghost",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "traditional",
+            "project": "Pumpkin Coaster",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "traditional",
+            "project": "Bee Plushie",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "traditional",
+            "project": "Mushroom Keychain",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "personalized",
+            "project": "Strawberry Plushie",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "personalized",
+            "project": "Little Ghost",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "personalized",
+            "project": "Pumpkin Coaster",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "personalized",
+            "project": "Bee Plushie",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "personalized",
+            "project": "Mushroom Keychain",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "constraint-aware",
+            "project": "Strawberry Plushie",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "constraint-aware",
+            "project": "Little Ghost",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "constraint-aware",
+            "project": "Pumpkin Coaster",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "constraint-aware",
+            "project": "Bee Plushie",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 9,
+            "method": "constraint-aware",
+            "project": "Mushroom Keychain",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "traditional",
+            "project": "Christmas Stocking",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "traditional",
+            "project": "Snowflake Ornament",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "traditional",
+            "project": "Strawberry Plushie",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "traditional",
+            "project": "Sunflower Tote Bag",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "traditional",
+            "project": "Crochet Bucket Hat",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "personalized",
+            "project": "Christmas Stocking",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "personalized",
+            "project": "Snowflake Ornament",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "personalized",
+            "project": "Strawberry Plushie",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "personalized",
+            "project": "Sunflower Tote Bag",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "personalized",
+            "project": "Crochet Bucket Hat",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "constraint-aware",
+            "project": "Christmas Stocking",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "constraint-aware",
+            "project": "Snowflake Ornament",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "constraint-aware",
+            "project": "Strawberry Plushie",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "constraint-aware",
+            "project": "Sunflower Tote Bag",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 10,
+            "method": "constraint-aware",
+            "project": "Crochet Bucket Hat",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "traditional",
+            "project": "Strawberry Plushie",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "traditional",
+            "project": "Little Ghost",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "traditional",
+            "project": "Pumpkin Coaster",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "traditional",
+            "project": "Bee Plushie",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "traditional",
+            "project": "Octopus Plushie",
+            "score": 0.75,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "personalized",
+            "project": "Strawberry Plushie",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "personalized",
+            "project": "Little Ghost",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "personalized",
+            "project": "Pumpkin Coaster",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "personalized",
+            "project": "Bee Plushie",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "personalized",
+            "project": "Octopus Plushie",
+            "score": 0.8181818181818182,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "constraint-aware",
+            "project": "Strawberry Plushie",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "constraint-aware",
+            "project": "Little Ghost",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "constraint-aware",
+            "project": "Pumpkin Coaster",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "constraint-aware",
+            "project": "Bee Plushie",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 11,
+            "method": "constraint-aware",
+            "project": "Octopus Plushie",
+            "score": 0.9090909090909092,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "traditional",
+            "project": "Strawberry Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "traditional",
+            "project": "Little Ghost",
+            "score": 0.9,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "traditional",
+            "project": "Bee Plushie",
+            "score": 0.9,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "traditional",
+            "project": "Octopus Plushie",
+            "score": 0.9,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "traditional",
+            "project": "Black Cat Plushie",
+            "score": 0.8,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "personalized",
+            "project": "Strawberry Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "personalized",
+            "project": "Little Ghost",
+            "score": 0.9230769230769231,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "personalized",
+            "project": "Bee Plushie",
+            "score": 0.9230769230769231,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "personalized",
+            "project": "Octopus Plushie",
+            "score": 0.9230769230769231,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "personalized",
+            "project": "Black Cat Plushie",
+            "score": 0.8461538461538461,
+            "relevant": false,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "constraint-aware",
+            "project": "Strawberry Plushie",
+            "score": 1,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "constraint-aware",
+            "project": "Little Ghost",
+            "score": 0.9615384615384616,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "constraint-aware",
+            "project": "Bee Plushie",
+            "score": 0.9615384615384616,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "constraint-aware",
+            "project": "Octopus Plushie",
+            "score": 0.9615384615384616,
+            "relevant": true,
+            "violations": []
+        },
+        {
+            "profile": 12,
+            "method": "constraint-aware",
+            "project": "Black Cat Plushie",
+            "score": 0.9230769230769231,
+            "relevant": false,
+            "violations": []
+        }
+    ]
+}

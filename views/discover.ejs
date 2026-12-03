@@ -4,55 +4,498 @@
         <link rel="stylesheet" href="/css/style.css">
         <link rel="stylesheet" href="/css/discover.css">
     </head>
+
     <body>
         <%- include('partials/navbar') %>
 
         <section class="page-content">
             <h1>Discover Projects</h1>
 
-            <div class="browse-toolbar">
-                <input
-                    type="search"
-                    id="project-search"
-                    placeholder="Search crochet projects..."
-                    aria-label="Search crochet projects"
-                >
+            <form action="/discover" method="GET">
 
-                <select id="difficulty-filter" aria-label="Filter by difficulty">
+                <div class="browse-toolbar">
+                    <input
+                        type="search"
+                        name="search"
+                        value="<%= search %>"
+                        placeholder="Search projects or tags..."
+                        aria-label="Search crochet projects"
+                    >
+
+                    <button type="submit">Search</button>
+                    <a href="/discover">Clear</a>
+                </div>
+
+                <section class="recommendation-form">
+
+                    <h2>Personalized Project Recommendations</h2>
+
+                    <p>
+                        Enter your preferences to find crochet projects
+                        suited to your skill level, budget, and schedule.
+                    </p>
+
+                    <!-- Project Category -->
+
+                    <div class="preference-heading">
+                        <label for="category">Project Category</label>
+
+                        <label class="no-preference">
+                            <input
+                                type="checkbox"
+                                data-target="category"
+                                <%= preferences.category === 'all' || !preferences.category ? 'checked' : '' %>
+                            >
+                            No Preference
+                        </label>
+                    </div>
+
+                    <select name="category" id="category">
+
+                        <% [
+                            'all',
+                            'Amigurumi',
+                            'Accessories',
+                            'Clothing',
+                            'Home Decor',
+                            'Bags',
+                            'Blankets'
+                        ].forEach(category => { %>
+
+                            <option
+                                value="<%= category %>"
+                                <%= preferences.category === category ? 'selected' : '' %>
+                            >
+                                <%= category === 'all' ? 'All Categories' : category %>
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+
+                    <!-- Skill Level -->
+
+                    <div class="preference-heading">
+                        <label for="skill">Skill Level</label>
+
+                        <label class="no-preference">
+                            <input
+                                type="checkbox"
+                                data-target="skill"
+                                <%= !preferences.skill ? 'checked' : '' %>
+                            >
+                            No Preference
+                        </label>
+                    </div>
+
+                    <select name="skill" id="skill">
+
+                        <option value="">Any Skill Level</option>
+
+                        <% ['beginner', 'intermediate', 'expert'].forEach(skill => { %>
+
+                            <option
+                                value="<%= skill %>"
+                                <%= preferences.skill === skill ? 'selected' : '' %>
+                            >
+                                <%= skill.charAt(0).toUpperCase() + skill.slice(1) %>
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+
+                    <!-- Maximum Budget -->
+
+                    <div class="preference-heading">
+                        <label for="budget">Maximum Budget ($)</label>
+
+                        <label class="no-preference">
+                            <input
+                                type="checkbox"
+                                data-target="budget"
+                                <%= !preferences.budget ? 'checked' : '' %>
+                            >
+                            No Preference
+                        </label>
+                    </div>
+
+                    <input
+                        type="number"
+                        name="budget"
+                        id="budget"
+                        min="0"
+                        step="0.01"
+                        value="<%= preferences.budget %>"
+                        placeholder="No budget limit"
+                    >
+
+                    <!-- Available Time -->
+
+                    <div class="preference-heading">
+                        <label for="time">Available Time (Hours)</label>
+
+                        <label class="no-preference">
+                            <input
+                                type="checkbox"
+                                data-target="time"
+                                <%= !preferences.time ? 'checked' : '' %>
+                            >
+                            No Preference
+                        </label>
+                    </div>
+
+                    <input
+                        type="number"
+                        name="time"
+                        id="time"
+                        min="0"
+                        step="0.5"
+                        value="<%= preferences.time %>"
+                        placeholder="No time limit"
+                    >
+
+                    <!-- Preferred Tags -->
+
+                    <div class="preference-heading">
+                        <label for="tags">Preferred Tags or Themes</label>
+
+                        <label class="no-preference">
+                            <input
+                                type="checkbox"
+                                data-target="tags"
+                                <%= !preferences.tags ? 'checked' : '' %>
+                            >
+                            No Preference
+                        </label>
+                    </div>
+
+                    <input
+                        type="text"
+                        name="tags"
+                        id="tags"
+                        value="<%= preferences.tags %>"
+                        placeholder="Cute, Halloween, flowers"
+                    >
+
+                    <p>Separate multiple tags with commas.</p>
+
+                    <button
+                        type="submit"
+                        name="recommend"
+                        value="1"
+                    >
+                        Find My Projects
+                    </button>
+
+                    <a href="/discover">Reset Preferences</a>
+
+                </section>
+
+            </form>
+
+            <% if (error) { %>
+                <p role="alert"><%= error %></p>
+            <% } %>
+
+            <% if (useAI && !error) { %>
+
+                <h2>Recommended Projects</h2>
+
+                <p>
+                    Showing projects with a match score of 70% or higher.
+                </p>
+
+            <% } %>
+
+            <div class="browse-toolbar">
+
+                <select
+                    id="difficulty-filter"
+                    aria-label="Filter by difficulty"
+                >
                     <option value="all">All Difficulties</option>
                     <option value="beginner">Beginner</option>
                     <option value="intermediate">Intermediate</option>
                     <option value="expert">Expert</option>
                 </select>
+
             </div>
 
-            <p id="no-results" hidden>No projects found.</p>
+            <p id="no-results" hidden>
+                No projects match your current filters.
+            </p>
 
             <div class="project-grid">
+
                 <% projects.forEach(project => { %>
 
-                    <a href="/projects/<%= project.slug %>" class="project-link">
+                    <%
+                        const hasScore = useAI && !error;
+                        const lowMatch = hasScore && project.score < 0.7;
+                        const unmetCriteria = [];
+
+                        if (hasScore) {
+
+                            if (project.violations.includes('skill')) {
+                                unmetCriteria.push(project.difficulty);
+                            }
+
+                            if (project.violations.includes('budget')) {
+                                unmetCriteria.push(
+                                    '$' + project.estimatedCost.toFixed(2)
+                                );
+                            }
+
+                            if (project.violations.includes('time')) {
+                                unmetCriteria.push(
+                                    project.estimatedHours + ' hours'
+                                );
+                            }
+
+                            if (
+                                preferences.category &&
+                                preferences.category.toLowerCase() !== 'all' &&
+                                preferences.category.toLowerCase() !==
+                                project.category.toLowerCase()
+                            ) {
+                                unmetCriteria.push(project.category);
+                            }
+
+                            const requestedTags = String(
+                                preferences.tags || ''
+                            )
+                                .split(',')
+                                .map(tag => tag.trim())
+                                .filter(Boolean);
+
+                            const searchable = [
+                                project.title,
+                                project.category,
+                                ...project.tags
+                            ].map(value =>
+                                String(value).trim().toLowerCase()
+                            );
+
+                            const missingTags = requestedTags.filter(tag =>
+                                !searchable.some(value =>
+                                    value.includes(tag.toLowerCase())
+                                )
+                            );
+
+                            if (missingTags.length > 0) {
+                                unmetCriteria.push(
+                                    'Missing tags: ' + missingTags.join(', ')
+                                );
+                            }
+                        }
+                    %>
+
+                    <a
+                        href="/projects/<%= project.slug %>"
+                        class="project-link"
+                        data-difficulty="<%= project.difficulty.toLowerCase() %>"
+                        data-low-match="<%= lowMatch %>"
+                        <%= lowMatch ? 'hidden' : '' %>
+                    >
+
                         <div class="project-card">
+
+                            <% if (hasScore) { %>
+
+                                <span class="match-percentage">
+                                    <%= (project.score * 100).toFixed(1) %>%
+                                </span>
+
+                            <% } %>
 
                             <img
                                 src="<%= project.image %>"
                                 alt="<%= project.title %>"
                             >
 
-                            <h2><%= project.title %></h2>
+                            <div class="project-card-content">
 
-                            <h3>Difficulty: <%= project.difficulty %></h3>
+                                <h2><%= project.title %></h2>
 
-                            <p><%= project.description %></p>
+                                <% if (unmetCriteria.length > 0) { %>
+
+                                    <div class="unmet-criteria">
+
+                                        <% unmetCriteria.forEach(criterion => { %>
+
+                                            <span><%= criterion %></span>
+
+                                        <% }) %>
+
+                                    </div>
+
+                                <% } %>
+
+                            </div>
 
                         </div>
+
                     </a>
 
                 <% }) %>
+
             </div>
+
+            <% if (
+                useAI &&
+                !error &&
+                projects.some(project => project.score < 0.7)
+            ) { %>
+
+                <div class="other-projects">
+
+                    <button
+                        type="button"
+                        id="toggle-low-matches"
+                        aria-expanded="false"
+                    >
+                        View Projects Below 70%
+                    </button>
+
+                </div>
+
+            <% } %>
+
         </section>
 
         <%- include('partials/footer') %>
-        <script src="/js/discover.js"></script>
+
+        <script>
+
+            // No Preference checkboxes
+
+            const preferenceCheckboxes =
+                document.querySelectorAll('.no-preference input');
+
+            preferenceCheckboxes.forEach(checkbox => {
+
+                const field = document.getElementById(
+                    checkbox.dataset.target
+                );
+
+                function updatePreference() {
+
+                    field.disabled = checkbox.checked;
+
+                    if (checkbox.checked) {
+
+                        if (field.id === 'category') {
+                            field.value = 'all';
+                        } else {
+                            field.value = '';
+                        }
+
+                        if (field.tagName === 'INPUT') {
+                            field.placeholder = 'No Preference';
+                        }
+
+                    } else {
+
+                        if (field.id === 'budget') {
+                            field.placeholder = 'Enter maximum budget';
+                        }
+
+                        if (field.id === 'time') {
+                            field.placeholder = 'Enter available hours';
+                        }
+
+                        if (field.id === 'tags') {
+                            field.placeholder = 'Cute, Halloween, flowers';
+                        }
+
+                    }
+
+                }
+
+                checkbox.addEventListener(
+                    'change',
+                    updatePreference
+                );
+
+                updatePreference();
+
+            });
+
+            // Difficulty and match percentage filtering
+
+            const difficultyFilter =
+                document.getElementById('difficulty-filter');
+
+            const projectLinks =
+                document.querySelectorAll('.project-link');
+
+            const toggleButton =
+                document.getElementById('toggle-low-matches');
+
+            let showLowMatches = false;
+
+            function updateProjects() {
+
+                let visible = 0;
+
+                projectLinks.forEach(link => {
+
+                    const difficulty = link.dataset.difficulty;
+
+                    const lowMatch =
+                        link.dataset.lowMatch === 'true';
+
+                    const matchesDifficulty =
+                        difficultyFilter.value === 'all' ||
+                        difficultyFilter.value === difficulty;
+
+                    const matchesPercentage =
+                        !lowMatch || showLowMatches;
+
+                    const show =
+                        matchesDifficulty && matchesPercentage;
+
+                    link.hidden = !show;
+
+                    if (show) visible++;
+
+                });
+
+                document.getElementById('no-results').hidden =
+                    visible > 0;
+
+            }
+
+            difficultyFilter.addEventListener(
+                'change',
+                updateProjects
+            );
+
+            if (toggleButton) {
+
+                toggleButton.addEventListener('click', () => {
+
+                    showLowMatches = !showLowMatches;
+
+                    toggleButton.textContent = showLowMatches
+                        ? 'Hide Projects Below 70%'
+                        : 'View Projects Below 70%';
+
+                    toggleButton.setAttribute(
+                        'aria-expanded',
+                        String(showLowMatches)
+                    );
+
+                    updateProjects();
+
+                });
+
+            }
+
+            updateProjects();
+
+        </script>
+
     </body>
 </html>

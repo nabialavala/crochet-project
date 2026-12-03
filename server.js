@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -6,9 +5,10 @@ const path = require("path");
 const bcrypt = require("bcrypt");
 const session = require("express-session");
 const db = require("./db");
+const crochetProjects = require("./data/projects.json");
+const { recommend, searchProjects } = require("./services/recommender");
 
 const app = express();
-
 const PORT = 3000;
 
 // Configure EJS
@@ -51,17 +51,52 @@ app.get("/", (req, res) => {
     res.render("index", { loginSuccess });
 });
 
-/* Display Discover page */
+// Display Discover page with AI recommendations
 app.get("/discover", (req, res) => {
-    const projects = Object.entries(sampleProjects).map(([slug, project]) => ({
-        ...project,
-        slug
+    const preferences = {
+        category: String(req.query.category || "all"),
+        skill: String(req.query.skill || ""),
+        budget: String(req.query.budget || ""),
+        time: String(req.query.time || ""),
+        tags: String(req.query.tags || "")
+    };
+
+    const search = String(req.query.search || "");
+    const useAI = req.query.recommend === "1";
+
+    let projects = crochetProjects.map(project => ({
+        image: "/images/coming-soon.jpg",
+        description: `${project.category} crochet project.`,
+        ...sampleProjects[project.slug],
+        ...project
     }));
 
-    res.render("discover", { projects });
+    projects = searchProjects(search, projects);
+
+    let error = null;
+
+    if (useAI) {
+        try {
+            projects = recommend(
+                preferences,
+                "constraint-aware",
+                projects
+            );
+        } catch (err) {
+            error = err.message;
+        }
+    }
+
+    res.render("discover", {
+        projects,
+        preferences,
+        search,
+        useAI,
+        error
+    });
 });
 
-/* Display About page */
+// Display About page
 app.get("/about", (req, res) => {
     res.render("about");
 });
@@ -272,17 +307,19 @@ app.all("/logout", (req, res) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
-
+// Original crochet projects with detailed instructions
 const sampleProjects = {
     "strawberry-plushie": {
         title: "Strawberry Plushie",
         image: "/images/coming-soon.jpg",
         description: "Create an adorable strawberry plushie using basic crochet stitches. Perfect for beginners learning amigurumi.",
         difficulty: "Beginner",
-        materials: ["Stuffing", "Yarn needle", "Stitch marker", "Scissors"],
+        materials: [
+            "Stuffing",
+            "Yarn needle",
+            "Stitch marker",
+            "Scissors"
+        ],
         yarn: "Medium-weight cotton yarn in red and green",
         hook: "3.5 mm",
         instructions: [
@@ -299,7 +336,11 @@ const sampleProjects = {
         image: "/images/coming-soon.jpg",
         description: "Make a reusable tote bag featuring colorful sunflower granny squares. A practical accessory for everyday use.",
         difficulty: "Intermediate",
-        materials: ["Yarn needle", "Stitch markers", "Scissors"],
+        materials: [
+            "Yarn needle",
+            "Stitch markers",
+            "Scissors"
+        ],
         yarn: "Medium-weight cotton yarn in brown, yellow, and a background color",
         hook: "4.0 mm",
         instructions: [
@@ -317,7 +358,11 @@ const sampleProjects = {
         image: "/images/coming-soon.jpg",
         description: "Crochet a stylish bucket hat using simple stitches. Customize it with your favorite yarn colors.",
         difficulty: "Beginner",
-        materials: ["Stitch marker", "Yarn needle", "Scissors"],
+        materials: [
+            "Stitch marker",
+            "Yarn needle",
+            "Scissors"
+        ],
         yarn: "Medium-weight cotton yarn",
         hook: "5.0 mm",
         instructions: [
@@ -334,7 +379,11 @@ const sampleProjects = {
         image: "/images/coming-soon.jpg",
         description: "Create a cozy blanket by joining individual daisy granny squares. A relaxing project that builds your crochet skills.",
         difficulty: "Expert",
-        materials: ["Yarn needle", "Scissors", "Stitch markers"],
+        materials: [
+            "Yarn needle",
+            "Scissors",
+            "Stitch markers"
+        ],
         yarn: "Medium-weight yarn in your preferred colors",
         hook: "5.0 mm",
         instructions: [
@@ -348,28 +397,39 @@ const sampleProjects = {
     }
 };
 
+// Display individual crochet project details
 app.get("/projects/:slug", (req, res) => {
-    const project = sampleProjects[req.params.slug];
+    const catalogProject = crochetProjects.find(
+        project => project.slug === req.params.slug
+    );
 
-    if (!project) {
+    const isLoggedIn = Boolean(req.session.user?.userId);
+
+    if (!catalogProject) {
         return res.status(404).render("project-details", {
             project: null,
-            isLoggedIn: false
+            isLoggedIn
         });
     }
 
+    const project = {
+        image: "/images/coming-soon.jpg",
+        description: `${catalogProject.category} crochet project.`,
+        materials: [],
+        instructions: [],
+        yarn: "Coming soon",
+        hook: "Coming soon",
+        ...sampleProjects[catalogProject.slug],
+        ...catalogProject
+    };
+
     res.render("project-details", {
         project,
-        isLoggedIn: Boolean(req.session?.userId)
+        isLoggedIn
     });
 });
 
-app.get("/projects/:slug", (req, res) => {
-    const project = sampleProjects[req.params.slug];
-
-    if (!project) {
-        return res.status(404).send("Project not found.");
-    }
-
-    res.render("project-details", { project });
+// Start server
+app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
 });

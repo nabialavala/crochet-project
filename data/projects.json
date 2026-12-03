@@ -1,0 +1,609 @@
+[
+  {
+    "id": 1,
+    "slug": "strawberry-plushie",
+    "title": "Strawberry Plushie",
+    "category": "Amigurumi",
+    "difficulty": "Beginner",
+    "estimatedCost": 8,
+    "estimatedHours": 2.0,
+    "tags": [
+      "fruit",
+      "food",
+      "cute",
+      "kawaii",
+      "plushie",
+      "gift"
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "sunflower-tote-bag",
+    "title": "Sunflower Tote Bag",
+    "category": "Bags",
+    "difficulty": "Intermediate",
+    "estimatedCost": 22,
+    "estimatedHours": 8.0,
+    "tags": [
+      "flowers",
+      "sunflower",
+      "summer",
+      "granny square",
+      "reusable"
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "crochet-bucket-hat",
+    "title": "Crochet Bucket Hat",
+    "category": "Accessories",
+    "difficulty": "Beginner",
+    "estimatedCost": 12,
+    "estimatedHours": 4.0,
+    "tags": [
+      "hat",
+      "summer",
+      "wearable",
+      "beach"
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "daisy-granny-square-blanket",
+    "title": "Daisy Granny Square Blanket",
+    "category": "Blankets",
+    "difficulty": "Expert",
+    "estimatedCost": 65,
+    "estimatedHours": 35.0,
+    "tags": [
+      "flowers",
+      "daisy",
+      "granny square",
+      "cozy",
+      "spring"
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "little-ghost",
+    "title": "Little Ghost",
+    "category": "Amigurumi",
+    "difficulty": "Beginner",
+    "estimatedCost": 6,
+    "estimatedHours": 1.5,
+    "tags": [
+      "halloween",
+      "spooky",
+      "cute",
+      "plushie"
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "pumpkin-coaster",
+    "title": "Pumpkin Coaster",
+    "category": "Home Decor",
+    "difficulty": "Beginner",
+    "estimatedCost": 4,
+    "estimatedHours": 1.0,
+    "tags": [
+      "halloween",
+      "autumn",
+      "pumpkin",
+      "coaster"
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "black-cat-plushie",
+    "title": "Black Cat Plushie",
+    "category": "Amigurumi",
+    "difficulty": "Intermediate",
+    "estimatedCost": 15,
+    "estimatedHours": 5.0,
+    "tags": [
+      "halloween",
+      "animals",
+      "cat",
+      "spooky",
+      "plushie"
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "spiderweb-bag",
+    "title": "Spiderweb Bag",
+    "category": "Bags",
+    "difficulty": "Intermediate",
+    "estimatedCost": 18,
+    "estimatedHours": 6.0,
+    "tags": [
+      "halloween",
+      "gothic",
+      "spooky",
+      "wearable"
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "bee-plushie",
+    "title": "Bee Plushie",
+    "category": "Amigurumi",
+    "difficulty": "Beginner",
+    "estimatedCost": 7,
+    "estimatedHours": 2.0,
+    "tags": [
+      "animals",
+      "insects",
+      "cute",
+      "plushie",
+      "spring"
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "octopus-plushie",
+    "title": "Octopus Plushie",
+    "category": "Amigurumi",
+    "difficulty": "Beginner",
+    "estimatedCost": 9,
+    "estimatedHours": 3.0,
+    "tags": [
+      "ocean",
+      "animals",
+      "cute",
+      "plushie"
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "teddy-bear",
+    "title": "Teddy Bear",
+    "category": "Amigurumi",
+    "difficulty": "Intermediate",
+    "estimatedCost": 18,
+    "estimatedHours": 8.0,
+    "tags": [
+      "animals",
+      "bear",
+      "plushie",
+      "gift"
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "dragon-plushie",
+    "title": "Dragon Plushie",
+    "category": "Amigurumi",
+    "difficulty": "Expert",
+    "estimatedCost": 30,
+    "estimatedHours": 18.0,
+    "tags": [
+      "fantasy",
+      "animals",
+      "dragon",
+      "plushie"
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "bunny-plushie",
+    "title": "Bunny Plushie",
+    "category": "Amigurumi",
+    "difficulty": "Intermediate",
+    "estimatedCost": 14,
+    "estimatedHours": 6.0,
+    "tags": [
+      "easter",
+      "spring",
+      "animals",
+      "rabbit",
+      "plushie"
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "mushroom-keychain",
+    "title": "Mushroom Keychain",
+    "category": "Accessories",
+    "difficulty": "Beginner",
+    "estimatedCost": 3,
+    "estimatedHours": 1.0,
+    "tags": [
+      "cottagecore",
+      "nature",
+      "mushroom",
+      "gift",
+      "keychain"
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "heart-keychain",
+    "title": "Heart Keychain",
+    "category": "Accessories",
+    "difficulty": "Beginner",
+    "estimatedCost": 3,
+    "estimatedHours": 0.5,
+    "tags": [
+      "valentine",
+      "heart",
+      "romantic",
+      "gift",
+      "keychain"
+    ]
+  },
+  {
+    "id": 16,
+    "slug": "bow-hair-clip",
+    "title": "Bow Hair Clip",
+    "category": "Accessories",
+    "difficulty": "Beginner",
+    "estimatedCost": 4,
+    "estimatedHours": 1.0,
+    "tags": [
+      "bow",
+      "coquette",
+      "hair",
+      "cute"
+    ]
+  },
+  {
+    "id": 17,
+    "slug": "winter-scarf",
+    "title": "Winter Scarf",
+    "category": "Accessories",
+    "difficulty": "Beginner",
+    "estimatedCost": 16,
+    "estimatedHours": 7.0,
+    "tags": [
+      "winter",
+      "cozy",
+      "wearable",
+      "scarf"
+    ]
+  },
+  {
+    "id": 18,
+    "slug": "cable-beanie",
+    "title": "Cable Beanie",
+    "category": "Accessories",
+    "difficulty": "Intermediate",
+    "estimatedCost": 14,
+    "estimatedHours": 5.0,
+    "tags": [
+      "winter",
+      "hat",
+      "cozy",
+      "wearable"
+    ]
+  },
+  {
+    "id": 19,
+    "slug": "lace-shawl",
+    "title": "Lace Shawl",
+    "category": "Accessories",
+    "difficulty": "Expert",
+    "estimatedCost": 28,
+    "estimatedHours": 20.0,
+    "tags": [
+      "lace",
+      "elegant",
+      "wearable",
+      "wedding"
+    ]
+  },
+  {
+    "id": 20,
+    "slug": "mesh-beach-bag",
+    "title": "Mesh Beach Bag",
+    "category": "Bags",
+    "difficulty": "Beginner",
+    "estimatedCost": 13,
+    "estimatedHours": 4.0,
+    "tags": [
+      "summer",
+      "beach",
+      "mesh",
+      "reusable"
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "checkerboard-purse",
+    "title": "Checkerboard Purse",
+    "category": "Bags",
+    "difficulty": "Intermediate",
+    "estimatedCost": 20,
+    "estimatedHours": 9.0,
+    "tags": [
+      "retro",
+      "checkered",
+      "wearable",
+      "purse"
+    ]
+  },
+  {
+    "id": 22,
+    "slug": "drawstring-pouch",
+    "title": "Drawstring Pouch",
+    "category": "Bags",
+    "difficulty": "Beginner",
+    "estimatedCost": 6,
+    "estimatedHours": 2.0,
+    "tags": [
+      "storage",
+      "gift",
+      "pouch",
+      "travel"
+    ]
+  },
+  {
+    "id": 23,
+    "slug": "flower-shoulder-bag",
+    "title": "Flower Shoulder Bag",
+    "category": "Bags",
+    "difficulty": "Intermediate",
+    "estimatedCost": 24,
+    "estimatedHours": 10.0,
+    "tags": [
+      "flowers",
+      "spring",
+      "wearable",
+      "cottagecore"
+    ]
+  },
+  {
+    "id": 24,
+    "slug": "market-tote",
+    "title": "Market Tote",
+    "category": "Bags",
+    "difficulty": "Beginner",
+    "estimatedCost": 15,
+    "estimatedHours": 5.0,
+    "tags": [
+      "shopping",
+      "reusable",
+      "mesh",
+      "market"
+    ]
+  },
+  {
+    "id": 25,
+    "slug": "summer-crop-top",
+    "title": "Summer Crop Top",
+    "category": "Clothing",
+    "difficulty": "Intermediate",
+    "estimatedCost": 22,
+    "estimatedHours": 10.0,
+    "tags": [
+      "summer",
+      "wearable",
+      "top",
+      "beach"
+    ]
+  },
+  {
+    "id": 26,
+    "slug": "granny-square-cardigan",
+    "title": "Granny Square Cardigan",
+    "category": "Clothing",
+    "difficulty": "Expert",
+    "estimatedCost": 55,
+    "estimatedHours": 30.0,
+    "tags": [
+      "granny square",
+      "retro",
+      "cozy",
+      "wearable"
+    ]
+  },
+  {
+    "id": 27,
+    "slug": "mesh-cover-up",
+    "title": "Mesh Cover-Up",
+    "category": "Clothing",
+    "difficulty": "Intermediate",
+    "estimatedCost": 30,
+    "estimatedHours": 14.0,
+    "tags": [
+      "summer",
+      "beach",
+      "mesh",
+      "wearable"
+    ]
+  },
+  {
+    "id": 28,
+    "slug": "ribbed-sweater",
+    "title": "Ribbed Sweater",
+    "category": "Clothing",
+    "difficulty": "Expert",
+    "estimatedCost": 60,
+    "estimatedHours": 35.0,
+    "tags": [
+      "winter",
+      "cozy",
+      "wearable",
+      "sweater"
+    ]
+  },
+  {
+    "id": 29,
+    "slug": "baby-vest",
+    "title": "Baby Vest",
+    "category": "Clothing",
+    "difficulty": "Intermediate",
+    "estimatedCost": 15,
+    "estimatedHours": 7.0,
+    "tags": [
+      "baby",
+      "gift",
+      "wearable"
+    ]
+  },
+  {
+    "id": 30,
+    "slug": "flower-coasters",
+    "title": "Flower Coasters",
+    "category": "Home Decor",
+    "difficulty": "Beginner",
+    "estimatedCost": 6,
+    "estimatedHours": 2.0,
+    "tags": [
+      "flowers",
+      "spring",
+      "coaster",
+      "gift"
+    ]
+  },
+  {
+    "id": 31,
+    "slug": "hanging-plant-holder",
+    "title": "Hanging Plant Holder",
+    "category": "Home Decor",
+    "difficulty": "Beginner",
+    "estimatedCost": 10,
+    "estimatedHours": 3.0,
+    "tags": [
+      "plants",
+      "boho",
+      "nature",
+      "storage"
+    ]
+  },
+  {
+    "id": 32,
+    "slug": "christmas-stocking",
+    "title": "Christmas Stocking",
+    "category": "Home Decor",
+    "difficulty": "Intermediate",
+    "estimatedCost": 12,
+    "estimatedHours": 5.0,
+    "tags": [
+      "christmas",
+      "winter",
+      "holiday",
+      "gift"
+    ]
+  },
+  {
+    "id": 33,
+    "slug": "snowflake-ornament",
+    "title": "Snowflake Ornament",
+    "category": "Home Decor",
+    "difficulty": "Intermediate",
+    "estimatedCost": 4,
+    "estimatedHours": 2.0,
+    "tags": [
+      "christmas",
+      "winter",
+      "holiday",
+      "lace"
+    ]
+  },
+  {
+    "id": 34,
+    "slug": "crochet-basket",
+    "title": "Crochet Basket",
+    "category": "Home Decor",
+    "difficulty": "Beginner",
+    "estimatedCost": 14,
+    "estimatedHours": 4.0,
+    "tags": [
+      "storage",
+      "organization",
+      "home"
+    ]
+  },
+  {
+    "id": 35,
+    "slug": "lace-table-runner",
+    "title": "Lace Table Runner",
+    "category": "Home Decor",
+    "difficulty": "Expert",
+    "estimatedCost": 25,
+    "estimatedHours": 22.0,
+    "tags": [
+      "lace",
+      "elegant",
+      "home",
+      "wedding"
+    ]
+  },
+  {
+    "id": 36,
+    "slug": "rainbow-baby-blanket",
+    "title": "Rainbow Baby Blanket",
+    "category": "Blankets",
+    "difficulty": "Intermediate",
+    "estimatedCost": 35,
+    "estimatedHours": 18.0,
+    "tags": [
+      "baby",
+      "rainbow",
+      "colorful",
+      "gift"
+    ]
+  },
+  {
+    "id": 37,
+    "slug": "chunky-throw",
+    "title": "Chunky Throw",
+    "category": "Blankets",
+    "difficulty": "Beginner",
+    "estimatedCost": 48,
+    "estimatedHours": 12.0,
+    "tags": [
+      "winter",
+      "cozy",
+      "chunky",
+      "home"
+    ]
+  },
+  {
+    "id": 38,
+    "slug": "ripple-blanket",
+    "title": "Ripple Blanket",
+    "category": "Blankets",
+    "difficulty": "Intermediate",
+    "estimatedCost": 45,
+    "estimatedHours": 24.0,
+    "tags": [
+      "waves",
+      "ocean",
+      "cozy",
+      "home"
+    ]
+  },
+  {
+    "id": 39,
+    "slug": "patchwork-blanket",
+    "title": "Patchwork Blanket",
+    "category": "Blankets",
+    "difficulty": "Expert",
+    "estimatedCost": 70,
+    "estimatedHours": 40.0,
+    "tags": [
+      "patchwork",
+      "retro",
+      "colorful",
+      "granny square"
+    ]
+  },
+  {
+    "id": 40,
+    "slug": "mini-lovey-blanket",
+    "title": "Mini Lovey Blanket",
+    "category": "Blankets",
+    "difficulty": "Beginner",
+    "estimatedCost": 12,
+    "estimatedHours": 4.0,
+    "tags": [
+      "baby",
+      "gift",
+      "cute",
+      "cozy"
+    ]
+  }
+]
